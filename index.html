@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8.7 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .final-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #1a237e;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3949ab;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a237e;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #1a237e;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #3949ab;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #3949ab;
+            box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #1a237e;
+        }
+        .standard-section h2 {
+            color: #1a237e;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #3949ab;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #5c6bc0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #1a237e;
+            font-family: Courier New, monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 8.7: Sharing Day 2 + Course Reflection <span class="final-badge">FINAL LESSON</span></div>
+            <div class="lesson-info">Chapter 8: Looking Forward | Project Day | Presentations and Course Synthesis</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> This is the final lesson of the course. Part 1: Remaining students present their creative literary work (same celebration format as Lesson 8.6: brief introduction, selected excerpt, one reflection, audience appreciation). Part 2: Course Reflection including small group discussion addressing three questions (What changed in your understanding? What surprised you? What will you carry forward?), whole-class sharing where each group shares one highlight, and teacher closing words. Students complete a final field journal entry synthesizing their learning across four prompts: what they understand now that they did not before, what was most valuable, what questions remain, and what they will do differently. This lesson provides closure to the course while acknowledging that inquiry continues beyond the classroom.
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for oral presentation, collaborative discussion, reflective synthesis, and metacognitive analysis of learning.
+                    </div>
+                    
+                    <h3>English Language Arts - Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.1</div>
+                        <div class="standard-description">Engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication based on the situation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students engage in meaningful discourse through both presentation and reflection activities. Presenters share creative work; audience members offer appreciation. Small group and whole-class reflection discussions require active listening and thoughtful response about course learning.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.2</div>
+                        <div class="standard-description">Participate collaboratively in discussions, plan agendas with clear goals and deadlines, set time limits for speakers, and take notes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The lesson has clear structure: timed presentations, structured small group discussion with specific questions, and whole-class sharing. Students take notes during group discussion to prepare for sharing highlights with the class.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Composition</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.10</div>
+                        <div class="standard-description">Compose literary texts such as personal narratives, fiction, and poetry using genre characteristics and craft.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present literary texts composed throughout the course. The final field journal entry includes reflective writing about their creative process and what they learned through developing their literary work.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for oral presentation, collaborative discussion, and reflective synthesis of learning.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 11-12 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Central to the lesson. Students participate in three forms of collaborative discussion: appreciation responses to presentations, small group reflection on course learning, and whole-class sharing of insights. Each requires building on others' ideas and expressing their own thinking clearly.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work and reflections, conveying their distinct voice and perspective. During whole-class sharing, groups present findings from their reflection discussions, supporting insights with specific observations.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The whole-class sharing portion asks students to listen for patterns across groups. The reflection discussion itself synthesizes diverse perspectives on what students learned throughout the course.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for oral communication, collaborative discussion, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Communication</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence, while employing effective rhetorical devices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work with logical organization (introduction, excerpt, reflection). During whole-class sharing, students present insights from their group discussions with coherent focus on what they learned.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.1.2</div>
+                        <div class="standard-description">Write personal or expository texts to explore ideas and reflect on experiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The final field journal entry is reflective writing exploring what students learned, what was most valuable, what questions remain, and how they will apply their learning. This synthesizes the entire course experience.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for speaking, listening, collaborative discussion, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in multiple collaborative discussions: appreciation following presentations, small group reflection on three questions, and whole-class sharing of insights. Each discussion builds on others' ideas while students express their own learning clearly.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL4</div>
+                        <div class="standard-description">Present claims, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work findings (introduction, excerpt, reflection) and later present their group's reflection findings during whole-class sharing. Both require clear, concise, logical presentation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses speaking, listening, and writing standards for presentation, collaborative discussion, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in structured collaborative discussions throughout: appreciation responses, small group reflection, and whole-class sharing. The reflection discussion specifically asks students to synthesize their learning collaboratively.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.D</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present creative work clearly and concisely within time constraints, then present group reflection findings during whole-class sharing.</div>
+                    </div>
+                    
+                    <h3>Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.4.11-12.A</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas clearly and accurately.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The final field journal entry examines complex ideas about what students learned, what changed in their thinking, and how they will apply their understanding going forward.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for oral presentation, collaborative discussion, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.SL.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in multiple collaborative discussions: appreciation for presentations, small group reflection on course learning, and whole-class sharing. The three reflection questions structure meaningful collaborative inquiry.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.SL.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work and group reflection insights clearly and concisely, supporting observations with specific evidence from their experience.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for speaking, listening, collaborative discussion, and reflective writing.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in appreciation discussions, small group reflection, and whole-class sharing. The structure moves from presentation to reflection to synthesis, requiring effective collaborative participation throughout.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present creative work within time constraints and later present group insights during whole-class sharing, both requiring clear and concise delivery.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for oral presentation, collaborative discussion, and reflective synthesis of learning.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in appreciation responses, small group reflection, and whole-class sharing. The reflection questions require building on classmates' ideas about what changed, what surprised them, and what they will carry forward.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically such that listeners can follow the line of reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present creative work and group reflection findings with clear organization that listeners can follow. The three-part presentation format and structured reflection sharing both support logical presentation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for speaking, listening, collaborative discussion, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in multiple collaborative discussions: appreciation following presentations, small group reflection on three synthesis questions, and whole-class sharing of insights and patterns.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work as findings from their semester-long project, then present group reflection findings, both with clear logical organization.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for oral presentation, collaborative listening, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in appreciation discussions, small group reflection on course learning, and whole-class synthesis. The three reflection questions structure substantive collaborative inquiry about what students are taking from the course.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present creative work clearly within time constraints and share group reflection findings during whole-class discussion.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English standards for oral presentation, collaborative communication, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Communication</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">The student will make planned oral presentations independently and in small groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students make individual presentations of their creative work and participate in small group reflection discussions that culminate in group presentations to the whole class.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1.c</div>
+                        <div class="standard-description">Synthesize information to support the presentation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The entire course reflection activity is synthesis: students identify what changed, what surprised them, and what they will carry forward, then synthesize group insights for whole-class sharing.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for speaking, listening, collaborative discussion, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in appreciation discussions, small group reflection, and whole-class sharing. The reflection activity specifically requires building on classmates' observations to identify patterns in collective learning.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present creative work conveying their distinct voice and perspective, then present group reflection findings that synthesize multiple perspectives on course learning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 addresses English language arts standards for oral presentation, collaborative discussion, and reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students participate in appreciation responses, small group reflection on three synthesis questions, and whole-class sharing of insights. Each format requires effective collaborative participation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work and group reflection findings clearly and concisely, with logical organization appropriate to each context.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 strongly aligns with speaking and listening standards for collaborative discussion and presentation, plus writing standards for reflective synthesis.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 11-12 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Central to the lesson. Students participate in appreciation responses to presentations, small group reflection discussions on three synthesis questions, and whole-class sharing. Each format requires building on others' ideas while expressing their own clearly. The course reflection specifically asks groups to identify patterns, requiring collaborative synthesis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read and researched material under study; explicitly draw on that preparation by referring to evidence from texts and other research.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students come prepared with their creative work and semester of course experience. Reflection discussions explicitly draw on this preparation, referring to specific moments from the course, their creative process, and their learning journey.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue; resolve contradictions when possible; and determine what additional information or research is required.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Whole-class sharing asks students to listen for patterns across groups, synthesizing diverse perspectives on what the class collectively learned. The reflection question about remaining questions acknowledges that additional inquiry is needed beyond the course.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective, such that listeners can follow the line of reasoning and the organization, development, substance, and style are appropriate to purpose, audience, and task.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present creative work findings with clear organization (introduction, excerpt, reflection), conveying their distinct voice. Groups present reflection findings with substance appropriate to the synthesis purpose. Style shifts appropriately between celebration (presentations) and reflection (discussion).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.6</div>
+                        <div class="standard-description">Adapt speech to a variety of contexts and tasks, demonstrating command of formal English when indicated or appropriate.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students adapt their communication across different contexts: reading creative work aloud, offering appreciation, engaging in small group discussion, and contributing to formal whole-class reflection. Each context requires different registers and approaches.</div>
+                    </div>
+                    
+                    <h3>Writing Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.10</div>
+                        <div class="standard-description">Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The final field journal entry caps a semester of routine writing. Students synthesize their learning in written form, demonstrating ability to write reflectively about complex experiences.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 aligns with ISTE standards for reflective learning, creative communication, and global collaboration through sharing technology-assisted creative work and synthesizing learning about human-AI collaboration.
+                    </div>
+                    
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.a</div>
+                        <div class="standard-description">Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them, and reflect on the learning process itself to improve learning outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Central to the course reflection. Students reflect on the entire learning process: what changed in their understanding, what surprised them, what they will carry forward. The final field journal asks specifically what they will do differently, demonstrating reflection aimed at improving future outcomes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.c</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students demonstrate their learning in multiple ways: presenting creative work developed through AI collaboration, participating in reflection discussions, and writing synthesis in their field journals. The course reflection examines how AI feedback informed their practice.</div>
+                    </div>
+                    
+                    <h3>6. Creative Communicator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.b</div>
+                        <div class="standard-description">Students create original works or responsibly repurpose or remix digital resources into new creations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present original creative works developed through responsible human-AI collaboration. The reflection discussion examines how they maintained authentic voice while leveraging AI capabilities.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.d</div>
+                        <div class="standard-description">Students publish or present content that customizes the message and medium for their intended audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work to their peer audience, selecting excerpts and framing reflections appropriate to the celebration context. Groups present reflection insights to the whole class, customizing for that broader audience.</div>
+                    </div>
+                    
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.c</div>
+                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students contribute constructively in multiple roles: as presenters, as appreciative audience members, as small group discussion participants, and as whole-class contributors. The common goal is celebrating creative achievement and synthesizing collective learning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 aligns with CSTA standards addressing reflection on computing impacts and communication about computational artifacts and collaboration.
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The course reflection synthesizes student learning about AI impacts. The reflection questions ask what changed in their understanding and what they will carry forward, both requiring evaluation of how AI understanding affects their personal practices and thinking.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present creative artifacts developed through iterative refinement with AI. The reflection on their creative process includes how they tested and refined their work through collaboration with Alia.</div>
+                    </div>
+                    
+                    <h3>Collaborating Around Computing (CC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-AP-22</div>
+                        <div class="standard-description">Design and develop computational artifacts working in team roles using collaborative tools.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present artifacts developed through human-AI collaboration and reflect on what they learned about that collaborative process. The course reflection synthesizes understanding of how to work effectively with AI as a collaborative tool.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.7 aligns with C3 Framework standards for communicating conclusions, taking informed action, and reflecting on inquiry processes.
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.2.9-12</div>
+                        <div class="standard-description">Construct explanations using sound reasoning, correct sequence, examples, and details with relevant information and data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students construct explanations during reflection discussions, using reasoning, examples from their experience, and relevant details to explain what changed in their understanding and what they learned.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.3.9-12</div>
+                        <div class="standard-description">Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues and topics to reach a range of audiences and venues outside the classroom.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> Students present their creative work, which throughout the course has explored AI-related themes through literary expression. The field journal question about what they will do differently prepares students to apply learning outside the classroom.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The reflection question "What will you carry forward?" asks students to identify skills, concepts, or habits of mind they will actually use. The field journal question "What will you do differently?" pushes toward specific action based on learning.</div>
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions, taking into consideration multiple points of view.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.7 Alignment:</strong> The reflection question "What question about AI do you still have?" acknowledges that inquiry continues. This demonstrates understanding that some questions require ongoing investigation and multiple sources beyond what the course could provide.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        function showStandards(value) {
+            var allContent = document.querySelectorAll('.standards-content');
+            for (var i = 0; i < allContent.length; i++) {
+                allContent[i].classList.remove('active');
+            }
+            
+            if (value) {
+                var selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
